@@ -178,13 +178,17 @@
 }
 /* Responsive Styles for Mobile Devices */
 @media screen and (max-width: 768px) {
+  /* --rail is the x of the line's centre. It is the logo's centre (side
+     padding + the logo's 6.2px offset + half its width), so the line, the
+     logos and the year pills stay lined up. */
   .timeline {
     margin: 60px auto;
     padding: 0 0.75rem;
+    --rail: calc(0.75rem + 6.2px + 20px);
   }
 
   .timeline::after {
-    left: 31px;
+    left: var(--rail);
   }
 
   .timeline-item {
@@ -237,6 +241,7 @@
   .timeline {
     margin: 50px auto;
     padding: 0 0.5rem;
+    --rail: calc(0.5rem + 6.2px + 17.5px);
   }
 
   .timeline-item {
@@ -290,7 +295,21 @@
 @media screen and (max-width: 768px) {
   .timeline-year {
     justify-content: flex-start;
-    padding-left: 6px;
+  }
+
+  /* Centre the pill on the line; the year row starts at the side padding.
+     `translate`, not `transform`: the shared pill rules in globals.css set
+     transform: none. */
+  .timeline-year span {
+    position: relative;
+    left: calc(var(--rail) - 0.75rem);
+    translate: -50% 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .timeline-year span {
+    left: calc(var(--rail) - 0.5rem);
   }
 }
 
