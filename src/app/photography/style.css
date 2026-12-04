@@ -472,3 +472,34 @@
   opacity: 0;
   pointer-events: none;
 }
+
+/* Before hydration the grid is the server's 4-column layout, which on
+   smaller screens shows rows of tiny tiles. Until Masonry sets data-ready,
+   flatten the columns into a CSS grid with the same column counts as
+   breakpointColumnsObj in page.js (Masonry's breakpoints are max-width). */
+@media (max-width: 1280px) {
+  .my-masonry-grid:not([data-ready]) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 0.75rem;
+    align-items: start;
+    margin-left: 0;
+  }
+
+  .my-masonry-grid:not([data-ready]) .my-masonry-grid_column {
+    display: contents;
+  }
+}
+
+@media (max-width: 768px) {
+  .my-masonry-grid:not([data-ready]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .my-masonry-grid:not([data-ready]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

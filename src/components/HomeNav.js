@@ -1,6 +1,7 @@
 'use client';
 
-import Link from 'next/link';
+import Link, { useLinkStatus } from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
 const MAIN_LINKS = [
@@ -24,19 +25,40 @@ const EXTRA_LINKS = [
   { href: '/travel', label: 'Travel' },
 ];
 
-function NavLink({ link, onClick }) {
+function NavLabel({ label }) {
+  const { pending } = useLinkStatus();
   return (
-    <Link
-      href={link.href}
-      onClick={onClick}
-      {...(link.external
-        ? { target: '_blank', rel: 'noopener noreferrer' }
-        : {})}
-    >
-      {link.label}
+    <span className={`nav-link-label${pending ? ' is-pending' : ''}`}>
+      {label}
+    </span>
+  );
+}
+
+// Internal links leave the menu open: the home page unmounts once the next
+// page arrives, and closing early made slow taps look like they did nothing.
+function NavLink({ link, onClick }) {
+  if (link.external) {
+    return (
+      <Link
+        href={link.href}
+        onClick={onClick}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {link.label}
+      </Link>
+    );
+  }
+  return (
+    <Link href={link.href}>
+      <NavLabel label={link.label} />
     </Link>
   );
 }
+
+const INTERNAL_HREFS = [...MAIN_LINKS, ...EXTRA_LINKS]
+  .filter((link) => !link.external)
+  .map((link) => link.href);
 
 function ChevronDown() {
   return (
@@ -62,6 +84,13 @@ export default function HomeNav() {
   const [isExtraMenuOpen, setIsExtraMenuOpen] = useState(false);
   const [isMobileMoreOpen, setIsMobileMoreOpen] = useState(false);
   const extraMenuRef = useRef(null);
+  const router = useRouter();
+
+  // Links in the closed mobile menu are hidden, so <Link> never sees them in
+  // the viewport and skips its usual prefetch. Prefetch them up front.
+  useEffect(() => {
+    INTERNAL_HREFS.forEach((href) => router.prefetch(href));
+  }, [router]);
 
   const toggleMenu = () => {
     const next = !isMenuOpen;

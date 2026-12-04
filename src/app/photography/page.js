@@ -48,7 +48,7 @@ function gridSrc(src) {
   return src.replace(/([?&]sz=)w\d+/, `$1w${GRID_WIDTH}`);
 }
 
-const ImageItem = ({ src, alt, country, eager = false, onClick }) => {
+const ImageItem = ({ src, alt, country, index, eager = false, onClick }) => {
   const [hasError, setHasError] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
@@ -78,7 +78,12 @@ const ImageItem = ({ src, alt, country, eager = false, onClick }) => {
   }, [src]);
 
   return (
-    <div className="relative group w-full" style={{ marginBottom: '0.75rem' }}>
+    <div
+      className="relative group w-full"
+      // `order` keeps the pre-hydration CSS grid in gallery order (see
+      // .my-masonry-grid:not([data-ready]) in style.css).
+      style={{ marginBottom: '0.75rem', order: index }}
+    >
       <div
         id={`image-${src}`}
         className={`w-full overflow-hidden rounded-lg transition-all duration-300 image-container ${
@@ -345,6 +350,7 @@ function isGridSqueezed() {
 
 export default function PhotographyPage() {
   const [gridKey, setGridKey] = useState(0);
+  const [gridReady, setGridReady] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalImageSrc, setModalImageSrc] = useState('');
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -381,6 +387,14 @@ export default function PhotographyPage() {
     setCurrentImageIndex(newIndex);
     setModalImageSrc(images[newIndex].src);
   };
+
+  // The server can't know the screen width, so it renders the 4-column
+  // desktop layout. Until Masonry has picked the real column count on mount,
+  // style.css lays the tiles out with a CSS grid instead.
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setGridReady(true);
+  }, []);
 
   // Safety net for the squeezed layout: rebuild the grid once, and if it is
   // still squeezed, reload the page once per session.
@@ -424,6 +438,7 @@ export default function PhotographyPage() {
             key={gridKey}
             breakpointCols={breakpointColumnsObj}
             className="my-masonry-grid"
+            data-ready={gridReady ? '' : undefined}
             columnClassName="my-masonry-grid_column"
           >
             {images.map((image, index) => (
@@ -432,6 +447,7 @@ export default function PhotographyPage() {
                 src={image.src}
                 alt={image.alt}
                 country={image.country}
+                index={index}
                 eager={index < 4}
                 onClick={() => openModal(image.src)}
               />

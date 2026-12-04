@@ -234,6 +234,24 @@ main {
   cursor: pointer;
 }
 
+/* Shown on a tapped menu link while its page is still loading. */
+.nav-link-label.is-pending {
+  animation: nav-link-pending 0.9s ease-in-out infinite;
+}
+
+@keyframes nav-link-pending {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-link-label.is-pending {
+    animation: none;
+    opacity: 0.5;
+  }
+}
+
 .nav p {
   font-size: 1.5rem;
   color: #000000;
