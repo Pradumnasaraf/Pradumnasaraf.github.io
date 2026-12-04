@@ -54,7 +54,7 @@ const TimelinePage = () => {
                   </div>
                 )}
                 <div
-                  className={`container ${side}-container`}
+                  className={`timeline-item ${side}-container`}
                   style={{ animationDelay: delay }}
                 >
                   <Image

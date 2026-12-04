@@ -30,7 +30,7 @@
 }
 
 /* Timeline Item Container */
-.container {
+.timeline-item {
   padding: 10px 50px;
   position: relative;
   width: 50%;
@@ -95,7 +95,7 @@
 }
 
 /* Image Styles for Timeline Items */
-.container img {
+.timeline-item img {
   position: absolute;
   width: 45px;
   height: 45px;
@@ -187,7 +187,7 @@
     left: 31px;
   }
 
-  .container {
+  .timeline-item {
     width: 100%;
     padding-left: 80px;
     padding-right: 25px;
@@ -239,7 +239,7 @@
     padding: 0 0.5rem;
   }
 
-  .container {
+  .timeline-item {
     padding-left: 70px;
     padding-right: 20px;
   }
