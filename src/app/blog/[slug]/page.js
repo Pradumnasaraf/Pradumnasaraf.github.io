@@ -139,6 +139,9 @@ export default async function BlogPost({ params }) {
     dateModified: post.date,
     author: {
       '@type': 'Person',
+      ...(!post.author || post.author === 'Pradumna Saraf'
+        ? { '@id': `${SITE_URL}/#person` }
+        : {}),
       name: post.author || 'Pradumna Saraf',
       url: SITE_URL,
     },

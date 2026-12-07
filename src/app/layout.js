@@ -59,14 +59,25 @@ export default function RootLayout({ children }) {
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'Person',
+              '@id': `${SITE_URL}/#person`,
               name: 'Pradumna Saraf',
               url: SITE_URL,
+              image: `${SITE_URL}/media/pradumna-saraf.png`,
+              description:
+                "Open source developer, Docker Captain and Microsoft MVP. I've spoken at KubeCon, Open Source Summit and WeAreDevelopers. I make Docker, DevOps and AI tooling simple for developers, and I've mentored hundreds of people into open source.",
               sameAs: [
                 SOCIAL.github,
                 SOCIAL.x,
                 SOCIAL.linkedin,
-                `${SITE_URL}/blog`,
                 'https://mvp.microsoft.com/en-US/MVP/profile/504ebf09-e92f-4620-82d7-67590711df58',
+                'https://www.docker.com/captains/pradumna-saraf/',
+                'https://www.youtube.com/@pradumnasaraf',
+                'https://sessionize.com/pradumnasaraf',
+                'https://dev.to/pradumnasaraf',
+                'https://bsky.app/profile/pradumnasaraf.dev',
+                'https://mastodon.social/@pradumnasaraf',
+                'https://www.threads.com/@pradumnasaraf',
+                'https://www.facebook.com/pradumnasaraf',
               ],
               jobTitle: 'Open Source Developer, Docker Captain & Microsoft MVP',
               worksFor: {
@@ -87,10 +98,6 @@ export default function RootLayout({ children }) {
                 'CI/CD',
                 'Microservices',
               ],
-              alumniOf: {
-                '@type': 'EducationalOrganization',
-                name: 'Bachelor of Computer Applications',
-              },
               award: [
                 'Docker Captain',
                 'Microsoft MVP',
