@@ -1,27 +1,27 @@
 # Pradumna Saraf
 
-> Personal website of Pradumna Saraf with technical writing, projects, speaking, and profile information.
-
-## Canonical
-
-- https://pradumnasaraf.dev/
+> Personal website of Pradumna Saraf, an open source developer, Docker Captain and Microsoft MVP. It has technical writing on Docker, Kubernetes, DevOps and AI tooling, plus projects, talks and profile information.
 
 ## Primary Content
 
-- Blog: https://pradumnasaraf.dev/blog
-- Projects: https://pradumnasaraf.dev/projects
-- Speaking: https://pradumnasaraf.dev/speaking
-- Toolkit: https://pradumnasaraf.dev/toolkit
-- Timeline: https://pradumnasaraf.dev/timeline
-- Links: https://pradumnasaraf.dev/links
-- Photography: https://pradumnasaraf.dev/photography
-- Travel: https://pradumnasaraf.dev/travel
+- [Home](https://pradumnasaraf.dev/): Profile, introduction and links to everything else
+- [Blog](https://pradumnasaraf.dev/blog): Technical articles on Docker, Kubernetes, DevOps, GitHub Actions, Go and open source
+- [Projects](https://pradumnasaraf.dev/projects): Open source projects and tools
+- [Speaking](https://pradumnasaraf.dev/speaking): Conference talks and meetups, including KubeCon
+- [Toolkit](https://pradumnasaraf.dev/toolkit): Tools and setup used day to day
+- [Timeline](https://pradumnasaraf.dev/timeline): Career and community milestones
+- [Links](https://pradumnasaraf.dev/links): Social profiles and contact links
 
 ## Feeds And Discovery
 
-- Sitemap index: https://pradumnasaraf.dev/sitemap-index.xml
-- XML sitemap: https://pradumnasaraf.dev/sitemap.xml
-- RSS feed: https://pradumnasaraf.dev/rss.xml
+- [Sitemap index](https://pradumnasaraf.dev/sitemap-index.xml): Index of all sitemaps
+- [XML sitemap](https://pradumnasaraf.dev/sitemap.xml): Every indexable page
+- [RSS feed](https://pradumnasaraf.dev/rss.xml): Latest blog posts
+
+## Optional
+
+- [Photography](https://pradumnasaraf.dev/photography): Personal photography
+- [Travel](https://pradumnasaraf.dev/travel): Travel log
 
 ## Notes
 

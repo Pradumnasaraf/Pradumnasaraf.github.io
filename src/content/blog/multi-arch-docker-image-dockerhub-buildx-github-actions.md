@@ -1,5 +1,6 @@
 ---
 title: 'Publishing Multi-Arch Docker image to DockerHub using Buildx GitHub Actions'
+seoTitle: 'Publish Multi-Arch Docker Images to Docker Hub with Buildx'
 excerpt: 'Learn how to automate Multi-Arch Docker image builds and publishing to DockerHub using Docker Buildx and GitHub Actions'
 date: '2024-10-24'
 author: 'Pradumna Saraf'

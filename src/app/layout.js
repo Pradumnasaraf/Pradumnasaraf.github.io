@@ -42,7 +42,7 @@ export default function RootLayout({ children }) {
         </Script>
         <Script
           id="gtm-script"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
         />
 

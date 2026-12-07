@@ -1,5 +1,6 @@
 ---
 title: 'Monitoring Golang Applications with Custom Prometheus Metrics and Grafana'
+seoTitle: 'Monitor Go Apps with Custom Prometheus Metrics and Grafana'
 excerpt: 'Monitor Golang applications using custom Prometheus metrics and Grafana, with step-by-step setup, Docker integration, and visualization instructions'
 date: '2025-04-21'
 author: 'Pradumna Saraf'

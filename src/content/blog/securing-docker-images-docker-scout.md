@@ -1,5 +1,6 @@
 ---
 title: 'Securing Docker Images: A Comprehensive Guide to Integrating Docker Scout in GitHub Workflow'
+seoTitle: 'Scan Docker Images with Docker Scout in GitHub Actions'
 excerpt: 'In this blog post, we''ll guide you to integrate Docker Scout into our GitHub Workflow to scan Docker image vulnerabilities in every pull request.'
 date: '2025-01-08'
 author: 'Pradumna Saraf'

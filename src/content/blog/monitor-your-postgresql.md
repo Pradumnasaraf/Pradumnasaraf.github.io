@@ -1,5 +1,6 @@
 ---
 title: 'Monitor your PostgreSQL performance with OpenTelemetry and OpenObserve'
+seoTitle: 'Monitor PostgreSQL with OpenTelemetry and OpenObserve'
 excerpt: 'Monitor PostgreSQL with OpenTelemetry and OpenObserve for streamlined data collection and efficient analysis in a user-friendly interface'
 date: '2024-09-29'
 author: 'Pradumna Saraf'

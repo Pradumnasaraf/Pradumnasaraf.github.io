@@ -1,5 +1,6 @@
 ---
 title: 'Publishing Multi-Arch Docker images to GHCR using Buildx and GitHub Actions'
+seoTitle: 'Publish Multi-Arch Docker Images to GHCR with Buildx'
 excerpt: 'Learn how to automate Multi-Arch Docker image builds and publishing to GHCR using Docker Buildx and GitHub Actions'
 date: '2024-12-21'
 author: 'Pradumna Saraf'

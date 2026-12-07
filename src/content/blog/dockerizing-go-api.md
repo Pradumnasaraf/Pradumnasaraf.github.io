@@ -1,5 +1,6 @@
 ---
 title: 'Dockerizing a Golang API with MySQL and adding Docker Compose Support'
+seoTitle: 'Dockerize a Go API with MySQL and Docker Compose'
 excerpt: 'Learn how to dockerize a Golang API with MySQL, and add Docker Compose support for streamlined development and deployment'
 date: '2024-09-05'
 author: 'Pradumna Saraf'

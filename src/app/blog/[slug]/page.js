@@ -22,6 +22,8 @@ import '../style.css';
 // Metadata and the page both need the post; render its markdown once.
 const getPostBySlug = cache(loadPost);
 
+const MAX_SEARCH_TITLE_LENGTH = 60;
+
 export async function generateStaticParams() {
   const slugs = getAllPostSlugs();
   return slugs.map((slug) => ({
@@ -44,8 +46,17 @@ export async function generateMetadata({ params }) {
   // Cross-posted articles keep the original as canonical.
   const canonicalUrl = post.canonical || `${SITE_URL}/blog/${slug}`;
 
+  // Search results cut titles at about 60 characters. Keep the site suffix
+  // only when it fits, and let long posts set a shorter `seoTitle`.
+  const searchTitle = post.seoTitle || post.title;
+  const suffixedTitle = `${searchTitle} | Pradumna Saraf Blog`;
+  const pageTitle =
+    suffixedTitle.length <= MAX_SEARCH_TITLE_LENGTH
+      ? suffixedTitle
+      : searchTitle;
+
   return {
-    title: `${post.title} | Pradumna Saraf Blog`,
+    title: pageTitle,
     description: post.excerpt || post.title,
     keywords: post.tags ? post.tags.join(', ') : '',
     authors: [{ name: post.author || 'Pradumna Saraf' }],

@@ -85,6 +85,7 @@ A post is a single `.md` (or `.mdx`) file under `src/content/blog/` with this fr
 
 ```yaml
 title: '...'
+seoTitle: '...' # optional, only when `title` is over 60 characters
 excerpt: '...'
 date: 'YYYY-MM-DD'
 author: 'Pradumna Saraf'
@@ -96,6 +97,12 @@ draft: false
 ```
 
 The slug is the filename. Images go under `public/blog-images/<slug>/`.
+
+**Search titles and descriptions.** The post page sets `<title>` to `<title> | Pradumna Saraf Blog` only when that fits in 60 characters (`MAX_SEARCH_TITLE_LENGTH` in `blog/[slug]/page.js`), otherwise the title alone. When `title` itself is over 60 characters, add a shorter `seoTitle` (60 or fewer); it replaces the title in `<title>` only, while the h1 and social previews keep `title`. Keep `excerpt` between about 120 and 155 characters, since it becomes the meta description.
+
+**Author identity.** Posts by `Pradumna Saraf` (or with no `author`) get `"@id": "<SITE_URL>/#person"` on their `BlogPosting` author, matching the `Person` JSON-LD in the root layout. Keep that `@id` identical in both places, and add new public profiles to the layout's `sameAs` list.
+
+**llms.txt.** `public/llms.txt` is static. When adding or removing a top-level route, update it too, using `[Name](url): description` links.
 
 **Canonical rule.** `rss.xml` and `sitemap.xml` include a post only if `canonical` is unset or starts with `SITE_URL`. A cross-posted article whose canonical points elsewhere (dev.to, hashnode, etc.) is intentionally hidden from the on-site feeds.
 

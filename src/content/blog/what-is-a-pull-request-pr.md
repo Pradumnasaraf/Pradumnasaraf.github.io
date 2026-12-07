@@ -1,6 +1,6 @@
 ---
 title: 'What Is a Pull Request (PR)?'
-excerpt: 'Requesting your changes to get added to the original/main repo.'
+excerpt: 'Learn what a pull request is, how forking works, and how to open a PR on GitHub to get your changes added to the original repository.'
 date: '2022-04-06'
 author: 'Pradumna Saraf'
 category: 'github'

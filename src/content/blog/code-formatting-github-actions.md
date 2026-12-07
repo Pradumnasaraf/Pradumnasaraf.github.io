@@ -1,5 +1,6 @@
 ---
 title: 'Automate JavaScript Code Formatting Using GitHub Actions and Prettier'
+seoTitle: 'Format JavaScript Code with Prettier and GitHub Actions'
 excerpt: 'Automate JavaScript code formatting with GitHub Workflows. Learn how to set up workflows to format code using Prettier after each change.'
 date: '2023-05-24'
 author: 'Pradumna Saraf'
