@@ -11,8 +11,6 @@ draft: false
 
 In this blog, we will see how to connect OpenCode to Docker Model Runner so OpenCode can use local models for coding tasks. We'll configure an `opencode.json` file, verify the API endpoint, and run OpenCode against models served from our local Docker environment.
 
-Unlike the [OpenCode sandbox guide](https://docs.docker.com/ai/sandboxes/agents/opencode/), here we focus on using OpenCode as a local coding tool backed by Docker Model Runner, rather than running OpenCode in a containerized sandbox.
-
 ## Prerequisites
 
 Before we begin, make sure you have:
@@ -163,6 +161,6 @@ If the model is missing, pull it first and confirm the model name in `opencode.j
 
 ## What next?
 
-To learn more, check out the [Docker Model Runner overview](https://docs.docker.com/ai/model-runner/), the [API reference](https://docs.docker.com/ai/model-runner/api-reference/), and the [IDE and tool integrations](https://docs.docker.com/ai/model-runner/ide-integrations/). If you use Claude Code, I also wrote about [using Claude Code with Docker Model Runner](/blog/using-claude-code-with-docker-model-runner).
+To learn more, check out the [Docker Model Runner overview](https://docs.docker.com/ai/model-runner/), the [API reference](https://docs.docker.com/ai/model-runner/api-reference/), and the [IDE and tool integrations](https://docs.docker.com/ai/model-runner/ide-integrations/).
 
 As always, I'm glad you made it to the end. Thank you for your support and reading. I regularly share tips on [Twitter](https://x.com/pradumna_saraf). You can connect with me there.
