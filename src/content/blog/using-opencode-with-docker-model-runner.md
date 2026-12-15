@@ -13,8 +13,6 @@ In this blog, we will see how to connect OpenCode to Docker Model Runner so Open
 
 Unlike the [OpenCode sandbox guide](https://docs.docker.com/ai/sandboxes/agents/opencode/), here we focus on using OpenCode as a local coding tool backed by Docker Model Runner, rather than running OpenCode in a containerized sandbox.
 
-> I originally wrote this guide for the official [Docker docs](https://github.com/docker/docs/pull/24459). It's no longer available there, so I'm sharing it here.
-
 ## Prerequisites
 
 Before we begin, make sure you have:
