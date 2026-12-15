@@ -1,23 +1,27 @@
 ---
 title: 'Using OpenCode with Docker Model Runner'
-excerpt: 'Configure OpenCode to use Docker Model Runner so you can code with local models. Pull a model, set up opencode.json, and start coding.'
+excerpt: 'Run OpenCode with local LLMs using Docker Model Runner. Keep your code private, work offline, and avoid burning through tokens.'
 date: '2026-03-27'
 author: 'Pradumna Saraf'
 category: 'ai'
-tags: ['ai', 'docker', 'llm']
+tags: ['ai', 'docker']
 thumbnail: '/blog-images/using-opencode-with-docker-model-runner/thumbnail.png'
 draft: false
 ---
 
-In this blog, we will see how to connect OpenCode to Docker Model Runner so OpenCode can use local models for coding tasks. We'll configure an `opencode.json` file, verify the API endpoint, and run OpenCode against models served from our local Docker environment.
+OpenCode is a great open source coding agent that runs right in the terminal. But when we use it with cloud models, we can easily run out of tokens, and it becomes quickly expensive as the project becomes more complex. What if we can keep all the good parts about OpenCode, but use the local models instead?
+
+Another reason we want to use the local models is that we have something proprietary or private that we don't want to expose to the cloud models, or we are in flight with no internet connection.
+
+This is where Docker Model Runner is really useful; it helps us run the LLMs very easily locally on our machine, and then we will do some configuration to make it work with OpenCode.
 
 ## Prerequisites
 
 Before we begin, make sure you have:
 
-*   [Docker Desktop](https://docs.docker.com/get-started/get-docker/) or Docker Engine installed.
-*   [Docker Model Runner](https://docs.docker.com/ai/model-runner/get-started/) enabled.
-*   [OpenCode](https://opencode.ai/docs) installed.
+*   Docker Desktop or Docker Engine installed.
+*   Docker Model Runner enabled.
+*   OpenCode is installed and ready to go.
 
 If you're on Docker Desktop, head over to **Settings > AI** and enable TCP access for Model Runner.
 
@@ -29,27 +33,50 @@ docker desktop enable model-runner --tcp 12434
 
 ## Getting Started
 
-### 1. Pulling a coding model
+### 1. Choosing and pulling a local model
 
-Pull one or more models before configuring OpenCode:
+There are a load of LLMs to choose from. I'll go with `ai/qwen3-coder` and `ai/devstral-small-2`, as they are good on the coding side and support large context windows. But you can pick whatever your machine can handle.
+
+You can find all the models here in the [Docker Hub AI catalogue](https://hub.docker.com/u/ai).
+
+To pull the models, execute the commands below. Pull time depends on the size of the model.
 
 ```bash
 docker model pull ai/qwen3-coder
 docker model pull ai/devstral-small-2
 ```
 
-These models are a good fit for coding workflows because they support large context windows.
+### 2. Checking the connection
 
-### 2. Creating an OpenCode configuration
+Run the command below to check the model status and the list of models we have:
 
-OpenCode reads configuration from either of these locations:
+```bash
+docker model status
+docker model ls
+```
 
-*   `~/.config/opencode/opencode.json` for a global setup.
-*   `opencode.json` in your project root for a project-specific setup.
+### 3. Testing the endpoint
 
-Project-level configuration overrides the global file.
+Before we jump to OpenCode, we should confirm that the API is actually responding. We can `curl` the `/v1/models` endpoint and check that.
 
-Add a provider that points to Docker Model Runner:
+```bash
+curl http://localhost:12434/v1/models
+```
+
+We will get a response with the list of models available through Docker Model Runner.
+
+### 4. Pointing OpenCode at the local endpoint
+
+It is very simple. We just need to tell OpenCode to use the local API. We can do it by adding Docker Model Runner as a provider in the `opencode.json` file.
+
+We can keep this file in two places:
+
+*   `~/.config/opencode/opencode.json` to use it in every project.
+*   `opencode.json` in the project root to use it only for that project.
+
+If you have both, the project one overrides the global one.
+
+Add the below config to the file:
 
 ```json
 {
@@ -74,93 +101,43 @@ Add a provider that points to Docker Model Runner:
 }
 ```
 
-This configuration adds Docker Model Runner as an OpenCode provider and exposes two local models.
+Make sure the model names match the ones you pulled.
 
-If your setup expects the older OpenAI-compatible path, use `http://localhost:12434/engines/v1` instead.
+### 5. Using OpenCode
 
-### 3. Verifying the endpoint
-
-Check that Docker Model Runner is reachable before you open OpenCode:
-
-```bash
-curl http://localhost:12434/v1/models
-```
-
-If you use the older path, run:
-
-```bash
-curl http://localhost:12434/engines/v1/models
-```
-
-The response should list the models available through Docker Model Runner.
-
-### 4. Starting OpenCode
-
-From your project directory, run:
+Now, everything is set. Let's run OpenCode. Go to your project directory and execute the command below:
 
 ```bash
 opencode
 ```
 
-To switch models from the TUI, run:
+To select the model, type `/models` inside OpenCode and pick one from the Docker Model Runner provider.
 
-```bash
-/models
-```
+That's about it. OpenCode is now pointing and running against your local model.
 
-Then select the model from the `dmr` provider.
+### 6. What next?
 
-### 5. Packaging `gpt-oss` with a larger context window
+For big project work, you'll want more headroom and a bigger context. Some models, like `gpt-oss`, come with a smaller context size by default, but we can package them with a bigger one.
 
-This step is optional. Use it if you need a larger context window for repository-scale tasks.
-
-`gpt-oss` defaults to a smaller context window than coding-focused models. If you want to use it for repository-scale tasks, package a larger variant:
+For example, to package `gpt-oss` with a 128k context window:
 
 ```bash
 docker model pull ai/gpt-oss
 docker model package --from ai/gpt-oss --context-size 128000 gpt-oss:128k
 ```
 
-Then add it to your OpenCode configuration:
+Then add the new variant under `models` in your `opencode.json`:
 
 ```json
-{
-  "$schema": "https://opencode.ai/config.json",
-  "provider": {
-    "dmr": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "Docker Model Runner",
-      "options": {
-        "baseURL": "http://localhost:12434/v1"
-      },
-      "models": {
-        "gpt-oss:128k": {
-          "name": "gpt-oss:128k"
-        }
-      }
-    }
-  }
+"gpt-oss:128k": {
+  "name": "gpt-oss:128k"
 }
 ```
 
-## Troubleshooting
+And this is the game: we keep trying and experimenting with different models and context sizes until we find a perfect model for a task.
 
-If OpenCode can't connect, check the Docker Model Runner status:
+That was it. That's how you can run OpenCode completely locally with Docker Model Runner.
 
-```bash
-docker model status
-```
-
-If OpenCode does not show your model, list the local models:
-
-```bash
-docker model ls
-```
-
-If the model is missing, pull it first and confirm the model name in `opencode.json` matches the local model you want to use.
-
-## What next?
-
-To learn more, check out the [Docker Model Runner overview](https://docs.docker.com/ai/model-runner/), the [API reference](https://docs.docker.com/ai/model-runner/api-reference/), and the [IDE and tool integrations](https://docs.docker.com/ai/model-runner/ide-integrations/).
+Give it a try, and let me know what model works best for you.
 
 As always, I'm glad you made it to the end. Thank you for your support and reading. I regularly share tips on [Twitter](https://x.com/pradumna_saraf). You can connect with me there.
