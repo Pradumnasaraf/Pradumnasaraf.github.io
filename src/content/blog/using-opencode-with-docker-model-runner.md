@@ -9,11 +9,9 @@ thumbnail: '/blog-images/using-opencode-with-docker-model-runner/thumbnail.png'
 draft: false
 ---
 
-OpenCode is a great open source coding agent that runs right in the terminal. But when we use it with cloud models, we can easily run out of tokens, and it becomes quickly expensive as the project becomes more complex. What if we can keep all the good parts about OpenCode, but use the local models instead?
+Yes, you can run OpenCode completely locally, without paying for tokens or sending your code to a cloud model. OpenCode is an open source AI coding agent for the terminal, and it lets us bring our own models.
 
-Another reason we want to use the local models is that we have something proprietary or private that we don't want to expose to the cloud models, or we are in flight with no internet connection.
-
-This is where Docker Model Runner is really useful; it helps us run the LLMs very easily locally on our machine, and then we will do some configuration to make it work with OpenCode.
+With Docker Model Runner, we can run the LLMs on our machine, and then connect OpenCode to it with a small config file. Let's see how to do it.
 
 ## Prerequisites
 
@@ -33,7 +31,7 @@ docker desktop enable model-runner --tcp 12434
 
 ## Getting Started
 
-### 1. Choosing and pulling a local model
+### Choosing and pulling a local model
 
 There are a load of LLMs to choose from. I'll go with `ai/qwen3-coder` and `ai/devstral-small-2`, as they are good on the coding side and support large context windows. But you can pick whatever your machine can handle.
 
@@ -46,7 +44,7 @@ docker model pull ai/qwen3-coder
 docker model pull ai/devstral-small-2
 ```
 
-### 2. Checking the connection
+### Checking the connection
 
 Run the command below to check the model status and the list of models we have:
 
@@ -55,7 +53,7 @@ docker model status
 docker model ls
 ```
 
-### 3. Testing the endpoint
+### Testing the endpoint
 
 Before we jump to OpenCode, we should confirm that the API is actually responding. We can `curl` the `/v1/models` endpoint and check that.
 
@@ -65,7 +63,7 @@ curl http://localhost:12434/v1/models
 
 We will get a response with the list of models available through Docker Model Runner.
 
-### 4. Pointing OpenCode at the local endpoint
+### Pointing OpenCode at the local endpoint
 
 It is very simple. We just need to tell OpenCode to use the local API. We can do it by adding Docker Model Runner as a provider in the `opencode.json` file.
 
@@ -103,7 +101,7 @@ Add the below config to the file:
 
 Make sure the model names match the ones you pulled.
 
-### 5. Using OpenCode
+### Using OpenCode
 
 Now, everything is set. Let's run OpenCode. Go to your project directory and execute the command below:
 
@@ -115,9 +113,9 @@ To select the model, type `/models` inside OpenCode and pick one from the Docker
 
 That's about it. OpenCode is now pointing and running against your local model.
 
-### 6. What next?
+### Using a bigger context window
 
-For big project work, you'll want more headroom and a bigger context. Some models, like `gpt-oss`, come with a smaller context size by default, but we can package them with a bigger one.
+For big projects, we need a bigger context window, as OpenCode reads a lot of files. Some models, like `gpt-oss`, come with a smaller context size by default, but we can package them with a bigger one.
 
 For example, to package `gpt-oss` with a 128k context window:
 
@@ -134,10 +132,6 @@ Then add the new variant under `models` in your `opencode.json`:
 }
 ```
 
-And this is the game: we keep trying and experimenting with different models and context sizes until we find a perfect model for a task.
-
 That was it. That's how you can run OpenCode completely locally with Docker Model Runner.
-
-Give it a try, and let me know what model works best for you.
 
 As always, I'm glad you made it to the end. Thank you for your support and reading. I regularly share tips on [Twitter](https://x.com/pradumna_saraf). You can connect with me there.
