@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { FaLinkedin, FaLink } from 'react-icons/fa';
+import { FaCheck, FaLinkedin, FaLink } from 'react-icons/fa';
 import { SiX } from 'react-icons/si';
 import { copyText } from '@/lib/clipboard';
 
@@ -54,7 +54,7 @@ export default function BlogShareButtons({ url, title }) {
           title={copied ? 'Link copied!' : 'Copy link'}
           type="button"
         >
-          {copied ? '✓' : <FaLink />}
+          {copied ? <FaCheck /> : <FaLink />}
         </button>
       </div>
     </div>
