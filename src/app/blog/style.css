@@ -766,7 +766,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 10px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: calc(1em + 22px);
+  height: calc(1em + 22px);
+  padding: 0;
+  line-height: 1;
   border-radius: 8px;
   border: 1px solid var(--color-border);
   background: var(--color-surface);
@@ -1774,7 +1779,8 @@
   }
 
   .blog-share-button {
-    padding: 8px;
+    width: calc(1em + 18px);
+    height: calc(1em + 18px);
     font-size: 1.1em;
   }
 }
