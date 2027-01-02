@@ -4,10 +4,10 @@ import { join } from 'node:path';
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
-const fontDir = join(
-  process.cwd(),
-  'node_modules/@fontsource/league-spartan/files'
-);
+// League Spartan 400 and 500, converted to WOFF from the @fontsource v6
+// woff2 files. next/og cannot read woff2, and fontsource stopped shipping
+// woff in v6, so the fonts live here. License in fonts/OFL.txt.
+const fontDir = join(process.cwd(), 'src/assets/fonts');
 
 const assets = Promise.all([
   readFile(join(fontDir, 'league-spartan-latin-400-normal.woff')),
